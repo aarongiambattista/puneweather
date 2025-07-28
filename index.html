@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Comparison: Pune vs. New Orleans</title>
+    <title>Weather Comparison: Pune vs. US Cities</title>
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -16,73 +16,99 @@
             font-family: 'Inter', sans-serif;
         }
         /* Simple transition for smooth updates */
-        .status-box, .temp-display {
+        .status-box, .temp-display, .comparison-status {
             transition: all 0.3s ease-in-out;
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 flex items-center justify-center min-h-screen p-4">
+<body class="bg-slate-100 text-slate-800 flex items-center justify-center min-h-screen p-4 md:p-8">
 
-    <div class="w-full max-w-4xl mx-auto">
+    <div class="w-full max-w-6xl mx-auto">
         <header class="text-center mb-8">
-            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Pune vs. New Orleans Weather</h1>
-            <p class="text-slate-600 mt-2">Comparing live temperatures every hour</p>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Weather Comparison</h1>
+            <p class="text-slate-600 mt-2">Comparing live temperatures between Pune and major US cities</p>
         </header>
 
-        <main>
-            <!-- Main status display -->
-            <div id="main-status" class="status-box text-center mb-8 p-4 md:p-6 rounded-xl bg-white shadow-lg">
-                <p class="text-2xl md:text-3xl font-bold text-indigo-600">Loading...</p>
-            </div>
-
-            <!-- Grid for city weather cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Pune Card -->
-                <div class="bg-white p-6 rounded-xl shadow-md flex flex-col items-center text-center">
-                    <h2 class="text-2xl font-bold mb-1">Pune, India 🇮🇳</h2>
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Left Column: Pune -->
+            <div class="flex flex-col">
+                <div class="bg-white p-6 rounded-xl shadow-lg flex-grow flex flex-col items-center justify-center text-center">
+                    <h2 class="text-3xl font-bold mb-2">Pune, India 🇮🇳</h2>
                     <p class="text-slate-500">Current Temperature</p>
                     <div class="my-4">
-                        <p id="pune-temp-c" class="temp-display text-6xl font-bold text-amber-600">--°C</p>
-                        <p id="pune-temp-f" class="text-2xl text-slate-600 mt-1">--°F</p>
+                        <p id="pune-temp-c" class="temp-display text-7xl font-bold text-amber-600">--°C</p>
+                        <p id="pune-temp-f" class="text-3xl text-slate-600 mt-1">--°F</p>
                     </div>
                 </div>
+            </div>
 
-                <!-- New Orleans Card -->
-                <div class="bg-white p-6 rounded-xl shadow-md flex flex-col items-center text-center">
-                    <h2 class="text-2xl font-bold mb-1">New Orleans, LA 🇺🇸</h2>
-                    <p class="text-slate-500">Current Temperature</p>
-                    <div class="my-4">
-                        <p id="nola-temp-c" class="temp-display text-6xl font-bold text-sky-600">--°C</p>
-                        <p id="nola-temp-f" class="text-2xl text-slate-600 mt-1">--°F</p>
+            <!-- Right Column: US Cities -->
+            <div class="space-y-6">
+                <!-- Cleveland -->
+                <div id="cleveland-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">Cleveland, OH 🇺🇸</h3>
+                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="cleveland-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="cleveland-temp-f" class="text-lg text-slate-500">--°F</p>
+                    </div>
+                </div>
+                <!-- New Orleans -->
+                <div id="nola-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">New Orleans, LA 🇺🇸</h3>
+                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="nola-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="nola-temp-f" class="text-lg text-slate-500">--°F</p>
+                    </div>
+                </div>
+                <!-- Tampa -->
+                <div id="tampa-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">Tampa, FL 🇺🇸</h3>
+                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="tampa-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="tampa-temp-f" class="text-lg text-slate-500">--°F</p>
+                    </div>
+                </div>
+                <!-- Washington D.C. -->
+                <div id="dc-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">Washington, D.C. 🇺🇸</h3>
+                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="dc-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="dc-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
             </div>
         </main>
 
         <footer class="text-center mt-8">
-            <p class="text-sm text-slate-500">Weather data provided by <a href="https://open-meteo.com/" target="_blank" class="underline hover:text-indigo-600">Open-Meteo</a>. Page updates automatically.</p>
+            <p class="text-sm text-slate-500">Weather data provided by <a href="https://open-meteo.com/" target="_blank" class="underline hover:text-indigo-600">Open-Meteo</a>. Page updates automatically every hour.</p>
         </footer>
     </div>
 
     <script>
         // --- CONFIGURATION ---
-        // Coordinates for the cities
-        const PUNE_COORDS = { lat: 18.52, lon: 73.86 };
-        const NOLA_COORDS = { lat: 29.95, lon: -90.07 };
-        // Update interval in milliseconds (1 hour = 3,600,000 ms)
-        const UPDATE_INTERVAL = 3600000;
-
-        // --- DOM ELEMENTS ---
-        const puneTempCElement = document.getElementById('pune-temp-c');
-        const puneTempFElement = document.getElementById('pune-temp-f');
-        const nolaTempCElement = document.getElementById('nola-temp-c');
-        const nolaTempFElement = document.getElementById('nola-temp-f');
-        const mainStatusElement = document.querySelector('#main-status p');
+        const CITIES = {
+            pune: { name: 'Pune, India', lat: 18.52, lon: 73.86 },
+            cleveland: { name: 'Cleveland, OH', lat: 41.50, lon: -81.69 },
+            nola: { name: 'New Orleans, LA', lat: 29.95, lon: -90.07 },
+            tampa: { name: 'Tampa, FL', lat: 27.95, lon: -82.46 },
+            dc: { name: 'Washington, D.C.', lat: 38.91, lon: -77.04 }
+        };
+        const UPDATE_INTERVAL = 3600000; // 1 hour
 
         /**
          * Converts temperature from Celsius to Fahrenheit.
-         * @param {number} celsius The temperature in Celsius.
-         * @returns {number} The temperature in Fahrenheit.
          */
         function celsiusToFahrenheit(celsius) {
             return (celsius * 9/5) + 32;
@@ -90,17 +116,12 @@
 
         /**
          * Fetches current weather data for a given latitude and longitude.
-         * @param {number} latitude The latitude of the location.
-         * @param {number} longitude The longitude of the location.
-         * @returns {Promise<number|null>} The current temperature in Celsius, or null if an error occurs.
          */
         async function getWeather(latitude, longitude) {
             const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
             try {
                 const response = await fetch(apiUrl);
-                if (!response.ok) {
-                    throw new Error(`API request failed with status ${response.status}`);
-                }
+                if (!response.ok) throw new Error(`API Error: ${response.status}`);
                 const data = await response.json();
                 return data.current_weather.temperature;
             } catch (error) {
@@ -110,48 +131,70 @@
         }
 
         /**
-         * Fetches weather for both cities, compares them, and updates the UI.
+         * Fetches all weather data and updates the entire UI.
          */
-        async function compareWeatherAndUpdateUI() {
-            console.log("Fetching new weather data...");
-            mainStatusElement.textContent = 'Fetching latest data...';
+        async function updateAllWeather() {
+            console.log("Fetching all weather data...");
 
-            const [puneTempC, nolaTempC] = await Promise.all([
-                getWeather(PUNE_COORDS.lat, PUNE_COORDS.lon),
-                getWeather(NOLA_COORDS.lat, NOLA_COORDS.lon)
-            ]);
+            // Create a list of all city keys to fetch
+            const allCityKeys = ['pune', 'cleveland', 'nola', 'tampa', 'dc'];
+            
+            // Create an array of promises to fetch all weather data concurrently
+            const weatherPromises = allCityKeys.map(key => getWeather(CITIES[key].lat, CITIES[key].lon));
+            
+            // Wait for all API calls to complete
+            const temperatures = await Promise.all(weatherPromises);
+            
+            // Create a map of city keys to their temperatures for easy access
+            const tempMap = {};
+            allCityKeys.forEach((key, index) => {
+                tempMap[key] = temperatures[index];
+            });
 
-            if (puneTempC === null || nolaTempC === null) {
-                mainStatusElement.textContent = "Error fetching weather data.";
-                // Clear all temperature fields on error
-                [puneTempCElement, puneTempFElement, nolaTempCElement, nolaTempFElement].forEach(el => el.textContent = 'Error');
-                return;
-            }
+            const puneTempC = tempMap['pune'];
 
-            // Convert Celsius to Fahrenheit
-            const puneTempF = celsiusToFahrenheit(puneTempC);
-            const nolaTempF = celsiusToFahrenheit(nolaTempC);
+            // Update all cities' temperature displays
+            allCityKeys.forEach(key => {
+                const tempC = tempMap[key];
+                
+                // Find the specific elements by their new, unique IDs
+                const tempCElement = document.getElementById(`${key}-temp-c`);
+                const tempFElement = document.getElementById(`${key}-temp-f`);
 
-            // Update the Celsius and Fahrenheit displays on the page
-            puneTempCElement.textContent = `${Math.round(puneTempC)}°C`;
-            puneTempFElement.textContent = `${Math.round(puneTempF)}°F`;
-            nolaTempCElement.textContent = `${Math.round(nolaTempC)}°C`;
-            nolaTempFElement.textContent = `${Math.round(nolaTempF)}°F`;
+                if (tempCElement && tempFElement) {
+                    if (tempC === null) {
+                        tempCElement.textContent = 'Error';
+                        tempFElement.textContent = '';
+                    } else {
+                        const tempF = celsiusToFahrenheit(tempC);
+                        tempCElement.textContent = `${Math.round(tempC)}°C`;
+                        tempFElement.textContent = `${Math.round(tempF)}°F`;
+                    }
+                }
+            });
 
-            // Compare temperatures (using original Celsius values) and update status
-            if (puneTempC > nolaTempC) {
-                mainStatusElement.textContent = "Pune is currently hotter";
-            } else if (nolaTempC > puneTempC) {
-                mainStatusElement.textContent = "New Orleans is currently hotter";
-            } else {
-                mainStatusElement.textContent = "The temperatures are the same";
-            }
+            // Handle the comparisons for US cities
+            const usCityKeys = ['cleveland', 'nola', 'tampa', 'dc'];
+            usCityKeys.forEach(key => {
+                const statusElement = document.querySelector(`#${key}-card .comparison-status`);
+                const cityTempC = tempMap[key];
+
+                if (puneTempC === null || cityTempC === null) {
+                    statusElement.textContent = 'Data unavailable.';
+                } else if (cityTempC > puneTempC) {
+                    statusElement.textContent = `${CITIES[key].name.split(',')[0]} is hotter`;
+                } else if (cityTempC < puneTempC) {
+                    statusElement.textContent = `${CITIES[key].name.split(',')[0]} is colder`;
+                } else {
+                    statusElement.textContent = 'Same temperature';
+                }
+            });
         }
 
         // --- INITIALIZATION ---
         document.addEventListener('DOMContentLoaded', () => {
-            compareWeatherAndUpdateUI();
-            setInterval(compareWeatherAndUpdateUI, UPDATE_INTERVAL);
+            updateAllWeather();
+            setInterval(updateAllWeather, UPDATE_INTERVAL);
         });
     </script>
 
