@@ -30,170 +30,107 @@
     <div class="w-full max-w-6xl mx-auto">
         <header class="text-center mb-8">
             <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Weather Comparison</h1>
-            <p class="text-slate-600 mt-2">Comparing live temperatures between Pune and major US cities</p>
+            <p class="text-slate-600 mt-2">Comparing live temperatures between Pune, Cebu and client/US cities</p>
         </header>
 
         <main class="max-w-2xl mx-auto w-full">
             <div id="city-list" class="flex flex-col gap-4">
-                <!-- pune -->
-                <div id="pune-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- Pune -->
+                <div id="pune-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Pune <img src="https://flagcdn.com/w40/in.png" alt="in flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="pune-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">Pune, India 🇮🇳</h3>
+                        <p id="pune-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="pune-temp-c" class="temp-display text-3xl font-bold text-amber-600">--°C</span>
-                        <span id="pune-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="pune-temp-c" class="temp-display text-3xl font-bold text-amber-600">--°C</p>
+                        <p id="pune-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-                <!-- cleveland -->
-                <div id="cleveland-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- Cleveland -->
+                <div id="cleveland-card"
+                    class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Cleveland, OH <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="cleveland-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">Cleveland, OH 🇺🇸</h3>
+                        <p id="cleveland-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="cleveland-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="cleveland-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="cleveland-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="cleveland-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-                <!-- nola -->
-                <div id="nola-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- New Orleans -->
+                <div id="nola-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">New Orleans, LA <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="nola-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">New Orleans, LA 🇺🇸</h3>
+                        <p id="nola-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="nola-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="nola-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="nola-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="nola-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-                <!-- tampa -->
-                <div id="tampa-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- Tampa -->
+                <div id="tampa-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Tampa, FL <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="tampa-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">Tampa, FL 🇺🇸</h3>
+                        <p id="tampa-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="tampa-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="tampa-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="tampa-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="tampa-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-                <!-- dc -->
-                <div id="dc-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- Washington D.C. -->
+                <div id="dc-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Washington, D.C. <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="dc-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">Washington, D.C. 🇺🇸</h3>
+                        <p id="dc-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="dc-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="dc-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="dc-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="dc-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-                <!-- fairport -->
-                <div id="fairport-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- Fairport -->
+                <div id="fairport-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Fairport, NY <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="fairport-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">Fairport, NY 🇺🇸</h3>
+                        <p id="fairport-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="fairport-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="fairport-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="fairport-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="fairport-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-                <!-- sydney -->
-                <div id="sydney-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- Sydney -->
+                <div id="sydney-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Sydney <img src="https://flagcdn.com/w40/au.png" alt="au flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="sydney-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">Sydney, Australia 🇦🇺</h3>
+                        <p id="sydney-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="sydney-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="sydney-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="sydney-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="sydney-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-                <!-- dublin -->
-                <div id="dublin-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                <!-- Dublin -->
+                <div id="dublin-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Dublin <img src="https://flagcdn.com/w40/ie.png" alt="ie flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="dublin-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                        <h3 class="text-xl font-bold">Dublin, Ireland 🇮🇪</h3>
+                        <p id="dublin-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="dublin-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="dublin-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    <div class="text-right">
+                        <p id="dublin-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="dublin-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
-                </div>
-                <!-- atlanta -->
-                <div id="atlanta-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Atlanta, GA <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="atlanta-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="atlanta-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="atlanta-temp-f" class="text-3xl text-slate-500">--°F</span>
-                    </div>
-                </div>
-                <!-- houston -->
-                <div id="houston-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Houston, TX <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="houston-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="houston-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="houston-temp-f" class="text-3xl text-slate-500">--°F</span>
-                    </div>
-                </div>
-                <!-- denver -->
-                <div id="denver-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Denver, CO <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="denver-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="denver-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="denver-temp-f" class="text-3xl text-slate-500">--°F</span>
-                    </div>
-                </div>
-                <!-- portland -->
-                <div id="portland-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Portland, OR <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="portland-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="portland-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="portland-temp-f" class="text-3xl text-slate-500">--°F</span>
-                    </div>
-                </div>
-                <!-- sf -->
-                <div id="sf-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">San Francisco, CA <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="sf-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="sf-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="sf-temp-f" class="text-3xl text-slate-500">--°F</span>
-                    </div>
-                </div>
-                <!-- la -->
-                <div id="la-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Los Angeles, CA <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="la-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="la-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="la-temp-f" class="text-3xl text-slate-500">--°F</span>
-                    </div>
-                </div>
-                <!-- cebu -->
-                <div id="cebu-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex-grow">
-                        <h3 class="text-xl font-bold flex items-center">Cebu City <img src="https://flagcdn.com/w40/ph.png" alt="ph flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="cebu-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="cebu-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
-                        <span id="cebu-temp-f" class="text-3xl text-slate-500">--°F</span>
-                    </div>
-                </div>
-                <!-- footer info -->
-                <div id="footer-info" class="text-center pt-2">
-                    <p class="text-sm text-slate-500">Weather data provided by <a href="https://open-meteo.com/" target="_blank"
-                            class="underline hover:text-indigo-600">Open-Meteo</a>. Page updates automatically every hour.</p>
                 </div>
             </div>
         </main>
 
-
+        <footer class="text-center mt-8">
+            <p class="text-sm text-slate-500">Weather data provided by <a href="https://open-meteo.com/" target="_blank"
+                    class="underline hover:text-indigo-600">Open-Meteo</a>. Page updates automatically every hour.</p>
+        </footer>
     </div>
 
     <script>
@@ -206,14 +143,7 @@
             dc: { name: 'Washington, D.C.', lat: 38.91, lon: -77.04, tz: 'America/New_York' },
             fairport: { name: 'Fairport, NY', lat: 43.10, lon: -77.44, tz: 'America/New_York' },
             sydney: { name: 'Sydney, Australia', lat: -33.87, lon: 151.21, tz: 'Australia/Sydney' },
-            dublin: { name: 'Dublin, Ireland', lat: 53.35, lon: -6.26, tz: 'Europe/Dublin' },
-            atlanta: { name: 'Atlanta, GA', lat: 33.75, lon: -84.39, tz: 'America/New_York' },
-            houston: { name: 'Houston, TX', lat: 29.76, lon: -95.36, tz: 'America/Chicago' },
-            denver: { name: 'Denver, CO', lat: 39.74, lon: -104.98, tz: 'America/Denver' },
-            portland: { name: 'Portland, OR', lat: 45.52, lon: -122.68, tz: 'America/Los_Angeles' },
-            sf: { name: 'San Francisco, CA', lat: 37.77, lon: -122.42, tz: 'America/Los_Angeles' },
-            la: { name: 'Los Angeles, CA', lat: 34.05, lon: -118.24, tz: 'America/Los_Angeles' },
-            cebu: { name: 'Cebu City, Philippines', lat: 10.31, lon: 123.89, tz: 'Asia/Manila' }
+            dublin: { name: 'Dublin, Ireland', lat: 53.35, lon: -6.26, tz: 'Europe/Dublin' }
         };
         const UPDATE_INTERVAL = 3600000; // 1 hour
 
@@ -339,11 +269,6 @@
                     cityList.appendChild(card);
                 }
             });
-            // Keep footer info at the bottom
-            const footerInfo = document.getElementById('footer-info');
-            if (footerInfo) {
-                cityList.appendChild(footerInfo);
-            }
         }
 
         // --- INITIALIZATION ---
