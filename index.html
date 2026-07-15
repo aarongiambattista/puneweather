@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,12 +16,15 @@
         body {
             font-family: 'Inter', sans-serif;
         }
+
         /* Simple transition for smooth updates */
-        .status-box, .temp-display, .comparison-status {
+        .status-box,
+        .temp-display {
             transition: all 0.3s ease-in-out;
         }
     </style>
 </head>
+
 <body class="bg-slate-100 text-slate-800 flex items-center justify-center min-h-screen p-4 md:p-8">
 
     <div class="w-full max-w-6xl mx-auto">
@@ -29,26 +33,25 @@
             <p class="text-slate-600 mt-2">Comparing live temperatures between Pune and major US cities</p>
         </header>
 
-        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Left Column: Pune -->
-            <div class="flex flex-col">
-                <div class="bg-white p-6 rounded-xl shadow-lg flex-grow flex flex-col items-center justify-center text-center">
-                    <h2 class="text-3xl font-bold mb-2">Pune, India 🇮🇳</h2>
-                    <p class="text-slate-500">Current Temperature</p>
-                    <div class="my-4">
-                        <p id="pune-temp-c" class="temp-display text-7xl font-bold text-amber-600">--°C</p>
-                        <p id="pune-temp-f" class="text-3xl text-slate-600 mt-1">--°F</p>
+        <main class="max-w-2xl mx-auto w-full">
+            <div id="city-list" class="flex flex-col gap-4">
+                <!-- Pune -->
+                <div id="pune-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">Pune, India 🇮🇳</h3>
+                        <p id="pune-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="pune-temp-c" class="temp-display text-3xl font-bold text-amber-600">--°C</p>
+                        <p id="pune-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
-            </div>
-
-            <!-- Right Column: US Cities -->
-            <div class="space-y-6">
                 <!-- Cleveland -->
-                <div id="cleveland-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                <div id="cleveland-card"
+                    class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
                         <h3 class="text-xl font-bold">Cleveland, OH 🇺🇸</h3>
-                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                        <p id="cleveland-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
                     <div class="text-right">
                         <p id="cleveland-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
@@ -56,10 +59,10 @@
                     </div>
                 </div>
                 <!-- New Orleans -->
-                <div id="nola-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                <div id="nola-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
                         <h3 class="text-xl font-bold">New Orleans, LA 🇺🇸</h3>
-                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                        <p id="nola-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
                     <div class="text-right">
                         <p id="nola-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
@@ -67,10 +70,10 @@
                     </div>
                 </div>
                 <!-- Tampa -->
-                <div id="tampa-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                <div id="tampa-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
                         <h3 class="text-xl font-bold">Tampa, FL 🇺🇸</h3>
-                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                        <p id="tampa-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
                     <div class="text-right">
                         <p id="tampa-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
@@ -78,40 +81,119 @@
                     </div>
                 </div>
                 <!-- Washington D.C. -->
-                <div id="dc-card" class="us-city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                <div id="dc-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
                     <div class="flex-grow">
                         <h3 class="text-xl font-bold">Washington, D.C. 🇺🇸</h3>
-                        <p class="comparison-status text-indigo-600 font-semibold">Loading...</p>
+                        <p id="dc-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
                     </div>
                     <div class="text-right">
                         <p id="dc-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
                         <p id="dc-temp-f" class="text-lg text-slate-500">--°F</p>
                     </div>
                 </div>
+                <!-- Fairport -->
+                <div id="fairport-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">Fairport, NY 🇺🇸</h3>
+                        <p id="fairport-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="fairport-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="fairport-temp-f" class="text-lg text-slate-500">--°F</p>
+                    </div>
+                </div>
+                <!-- Sydney -->
+                <div id="sydney-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">Sydney, Australia 🇦🇺</h3>
+                        <p id="sydney-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="sydney-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="sydney-temp-f" class="text-lg text-slate-500">--°F</p>
+                    </div>
+                </div>
+                <!-- Dublin -->
+                <div id="dublin-card" class="city-card bg-white p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold">Dublin, Ireland 🇮🇪</h3>
+                        <p id="dublin-time" class="text-sm text-slate-500 mb-1">Loading time...</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="dublin-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</p>
+                        <p id="dublin-temp-f" class="text-lg text-slate-500">--°F</p>
+                    </div>
+                </div>
             </div>
         </main>
 
         <footer class="text-center mt-8">
-            <p class="text-sm text-slate-500">Weather data provided by <a href="https://open-meteo.com/" target="_blank" class="underline hover:text-indigo-600">Open-Meteo</a>. Page updates automatically every hour.</p>
+            <p class="text-sm text-slate-500">Weather data provided by <a href="https://open-meteo.com/" target="_blank"
+                    class="underline hover:text-indigo-600">Open-Meteo</a>. Page updates automatically every hour.</p>
         </footer>
     </div>
 
     <script>
         // --- CONFIGURATION ---
         const CITIES = {
-            pune: { name: 'Pune, India', lat: 18.52, lon: 73.86 },
-            cleveland: { name: 'Cleveland, OH', lat: 41.50, lon: -81.69 },
-            nola: { name: 'New Orleans, LA', lat: 29.95, lon: -90.07 },
-            tampa: { name: 'Tampa, FL', lat: 27.95, lon: -82.46 },
-            dc: { name: 'Washington, D.C.', lat: 38.91, lon: -77.04 }
+            pune: { name: 'Pune, India', lat: 18.52, lon: 73.86, tz: 'Asia/Kolkata' },
+            cleveland: { name: 'Cleveland, OH', lat: 41.50, lon: -81.69, tz: 'America/New_York' },
+            nola: { name: 'New Orleans, LA', lat: 29.95, lon: -90.07, tz: 'America/Chicago' },
+            tampa: { name: 'Tampa, FL', lat: 27.95, lon: -82.46, tz: 'America/New_York' },
+            dc: { name: 'Washington, D.C.', lat: 38.91, lon: -77.04, tz: 'America/New_York' },
+            fairport: { name: 'Fairport, NY', lat: 43.10, lon: -77.44, tz: 'America/New_York' },
+            sydney: { name: 'Sydney, Australia', lat: -33.87, lon: 151.21, tz: 'Australia/Sydney' },
+            dublin: { name: 'Dublin, Ireland', lat: 53.35, lon: -6.26, tz: 'Europe/Dublin' }
         };
         const UPDATE_INTERVAL = 3600000; // 1 hour
+
+        /**
+         * Updates the local time for all cities in the UI.
+         */
+        function updateTimes() {
+            const now = new Date();
+            Object.keys(CITIES).forEach(key => {
+                const timeElement = document.getElementById(`${key}-time`);
+                if (timeElement) {
+                    const tz = CITIES[key].tz;
+
+                    const timeOnly = new Intl.DateTimeFormat('en-US', {
+                        timeZone: tz,
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: true
+                    }).format(now);
+
+                    const shortNamePart = new Intl.DateTimeFormat('en-US', {
+                        timeZone: tz,
+                        timeZoneName: 'short'
+                    }).formatToParts(now).find(p => p.type === 'timeZoneName');
+
+                    const offsetPart = new Intl.DateTimeFormat('en-US', {
+                        timeZone: tz,
+                        timeZoneName: 'shortOffset'
+                    }).formatToParts(now).find(p => p.type === 'timeZoneName');
+
+                    let shortName = shortNamePart ? shortNamePart.value : '';
+                    const offset = offsetPart ? offsetPart.value : '';
+
+                    if (key === 'pune') shortName = 'IST';
+                    if (key === 'sydney') shortName = offset === 'GMT+11' ? 'AEDT' : 'AEST';
+                    if (key === 'dublin') shortName = 'IST';
+
+                    const tzString = (shortName && shortName !== offset) ? `${shortName} (${offset})` : offset;
+
+                    timeElement.textContent = `${timeOnly} ${tzString}`;
+                }
+            });
+        }
 
         /**
          * Converts temperature from Celsius to Fahrenheit.
          */
         function celsiusToFahrenheit(celsius) {
-            return (celsius * 9/5) + 32;
+            return (celsius * 9 / 5) + 32;
         }
 
         /**
@@ -137,14 +219,14 @@
             console.log("Fetching all weather data...");
 
             // Create a list of all city keys to fetch
-            const allCityKeys = ['pune', 'cleveland', 'nola', 'tampa', 'dc'];
-            
+            const allCityKeys = Object.keys(CITIES);
+
             // Create an array of promises to fetch all weather data concurrently
             const weatherPromises = allCityKeys.map(key => getWeather(CITIES[key].lat, CITIES[key].lon));
-            
+
             // Wait for all API calls to complete
             const temperatures = await Promise.all(weatherPromises);
-            
+
             // Create a map of city keys to their temperatures for easy access
             const tempMap = {};
             allCityKeys.forEach((key, index) => {
@@ -156,7 +238,7 @@
             // Update all cities' temperature displays
             allCityKeys.forEach(key => {
                 const tempC = tempMap[key];
-                
+
                 // Find the specific elements by their new, unique IDs
                 const tempCElement = document.getElementById(`${key}-temp-c`);
                 const tempFElement = document.getElementById(`${key}-temp-f`);
@@ -173,20 +255,18 @@
                 }
             });
 
-            // Handle the comparisons for US cities
-            const usCityKeys = ['cleveland', 'nola', 'tampa', 'dc'];
-            usCityKeys.forEach(key => {
-                const statusElement = document.querySelector(`#${key}-card .comparison-status`);
-                const cityTempC = tempMap[key];
+            // Sort cards from hottest to coldest
+            const cityList = document.getElementById('city-list');
+            const sortedKeys = [...allCityKeys].sort((a, b) => {
+                const tempA = tempMap[a] !== null ? tempMap[a] : -999;
+                const tempB = tempMap[b] !== null ? tempMap[b] : -999;
+                return tempB - tempA;
+            });
 
-                if (puneTempC === null || cityTempC === null) {
-                    statusElement.textContent = 'Data unavailable.';
-                } else if (cityTempC > puneTempC) {
-                    statusElement.textContent = `${CITIES[key].name.split(',')[0]} is hotter`;
-                } else if (cityTempC < puneTempC) {
-                    statusElement.textContent = `${CITIES[key].name.split(',')[0]} is colder`;
-                } else {
-                    statusElement.textContent = 'Same temperature';
+            sortedKeys.forEach(key => {
+                const card = document.getElementById(`${key}-card`);
+                if (card) {
+                    cityList.appendChild(card);
                 }
             });
         }
@@ -194,9 +274,12 @@
         // --- INITIALIZATION ---
         document.addEventListener('DOMContentLoaded', () => {
             updateAllWeather();
+            updateTimes();
             setInterval(updateAllWeather, UPDATE_INTERVAL);
+            setInterval(updateTimes, 1000);
         });
     </script>
 
 </body>
+
 </html>
