@@ -175,6 +175,16 @@
                         <span id="la-temp-f" class="text-3xl text-slate-500">--°F</span>
                     </div>
                 </div>
+                <!-- kc -->
+                <div id="kc-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold flex items-center">Kansas City, MO <img src="https://flagcdn.com/w40/us.png" alt="us flag" class="h-5 w-auto inline-block mx-1 shadow-sm rounded-sm"> <span id="kc-time" class="font-normal text-slate-500 whitespace-nowrap ml-1">Loading time...</span></h3>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span id="kc-temp-c" class="temp-display text-3xl font-bold text-sky-600">--°C</span>
+                        <span id="kc-temp-f" class="text-3xl text-slate-500">--°F</span>
+                    </div>
+                </div>
                 <!-- cebu -->
                 <div id="cebu-card" class="city-card bg-white p-5 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-4">
                     <div class="flex-grow">
@@ -213,6 +223,7 @@
             portland: { name: 'Portland, OR', lat: 45.52, lon: -122.68, tz: 'America/Los_Angeles' },
             sf: { name: 'San Francisco, CA', lat: 37.77, lon: -122.42, tz: 'America/Los_Angeles' },
             la: { name: 'Los Angeles, CA', lat: 34.05, lon: -118.24, tz: 'America/Los_Angeles' },
+            kc: { name: 'Kansas City, MO', lat: 39.10, lon: -94.58, tz: 'America/Chicago' },
             cebu: { name: 'Cebu City, Philippines', lat: 10.31, lon: 123.89, tz: 'Asia/Manila' }
         };
         const UPDATE_INTERVAL = 3600000; // 1 hour
